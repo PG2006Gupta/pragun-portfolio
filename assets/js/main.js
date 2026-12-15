@@ -101,7 +101,7 @@
   const menu = $('#menu');
   function closeMenu() {
     document.body.classList.remove('menu-open');
-    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    if (navToggle) { navToggle.setAttribute('aria-expanded', 'false'); navToggle.setAttribute('aria-label', 'Open menu'); }
     if (menu) menu.setAttribute('aria-hidden', 'true');
   }
   if (navToggle) {
@@ -109,6 +109,7 @@
       const open = !document.body.classList.contains('menu-open');
       document.body.classList.toggle('menu-open', open);
       navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (menu) menu.setAttribute('aria-hidden', String(!open));
     });
   }
@@ -410,7 +411,15 @@
   if (modal) {
     $$('[data-close]', modal).forEach((el) => el.addEventListener('click', closeCert));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeCert();
+      if (!modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { closeCert(); return; }
+      if (e.key === 'Tab') {
+        const focusable = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', modal);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 

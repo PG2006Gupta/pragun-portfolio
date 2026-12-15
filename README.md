@@ -10,16 +10,13 @@ atmosphere, and interaction design built to feel alive without overwhelming the
 visitor. No frameworks, no build step, no external dependencies — open
 `index.html` or serve the folder and it runs.
 
-**Page 1 — `index.html` (the entrance).** A geodesic polyhedron builds itself
-face by face, turns slowly, then settles while the name, identity line and
-tagline reveal. Scroll down, swipe up, or press Enter/Space to pass through
-to the portfolio. A fresh visit keeps the loading sequence visible for several
-seconds, then waits for a real downward scroll/swipe or keyboard command.
+**Page 1 — `index.html` (the entrance).** The name, identity line and tagline
+appear immediately with the animated globe, without an assembling-geometry loading screen. Scroll down,
+swipe up, press Enter/Space, or use Skip to reach the portfolio.
 
 **Page 2 — `portfolio.html` (the portfolio).** The complete site: hero, about,
-projects, education, certifications, skills, future vision and contact. It is
-entered after the deliberate gate transition, and the footer links back to the
-entrance.
+projects, education, certifications, skills, future vision and contact. The
+footer links back to the entrance.
 
 ---
 
@@ -135,8 +132,8 @@ portfolio.html                the portfolio itself (all sections)
 assets/css/loader.css         entrance-only design system (gate, identity, enter cue)
 assets/css/styles.css         portfolio design system, layout, motion, responsive rules
 
-assets/js/polygon.js          hand-written WebGL2 geodesic loader (+ SVG fallback)
-assets/js/loader.js           gate orchestration: preload, progress, reveal, exit
+assets/js/polygon.js          animated WebGL globe (+ SVG fallback)
+assets/js/loader.js           entrance navigation and exit transition
 assets/js/scene.js            WebGL2 portfolio environment (architecture, shards, dust, fog)
 assets/js/main.js             arrival fade, nav spy, reveals, tilt, filters, modal, cursor
 
@@ -150,20 +147,9 @@ public/Pragun-Gupta-Resume.pdf
 
 ### How the two pages talk to each other
 
-| Step | What happens |
-| --- | --- |
-| Load `index.html` | `loader.js` preloads `portfolio.html`, the photograph, the fonts and the portfolio stylesheet while the geometry builds. Progress is the geometry: faces illuminate in a steady wavefront. |
-| Gate completes | A minimum of ~4.2 s is guaranteed (so the build-up can be appreciated) and a ceiling of ~6.5 s makes a stall impossible. On completion the object blooms and the name reveals letter by letter. |
-| Enter | Wheel-down (not up), touch swipe-up, Enter/Space/ArrowDown/PageDown, or the *Skip* link. Pointer movement alone never starts the portfolio. |
-| Exit | The object swells and dissolves, the text lifts away, and an ink veil closes — then `location.href = "portfolio.html"`. Same background colour, so there is no white flash. |
-| Arrive | `portfolio.html` adds `is-ready` on the first frame: the veil lifts over ~0.6 s and the hero elements cascade in. No loader is replayed. |
-| Back | Browser Back can restore the entrance through the browser cache; a fresh visit runs the full loading scene again. `pageshow` repairs the state after a bfcache restore. |
-
-The 3D geometry is a subdivided icosahedron (320 faces on desktop, 80 on
-phones) rendered as real triangle faces with depth testing — never a flat
-illustration. If WebGL2 is unavailable, `polygon.js` draws the same object as
-SVG polygons and the gate keeps working; if `prefers-reduced-motion` is set the
-rotation and bloom calm down and the gate runs shorter.
+The entrance and animated globe display immediately. Scroll down, swipe up, press Enter/Space,
+or use the Skip link to open `portfolio.html`. The portfolio footer returns
+to the entrance. The globe uses the polygon renderer without a loading sequence.
 
 ## 7. Design notes
 
