@@ -91,10 +91,10 @@ body{max-width:100vw}
 
 /* Arrival veil — the entrance page (index.html) owns the loading story.
    This page only fades in, so nothing is ever replayed. */
-.arrival{position:fixed;inset:0;z-index:9998;background:var(--ink);pointer-events:none;opacity:1;
+.js .arrival{position:fixed;inset:0;z-index:9998;background:var(--ink);pointer-events:none;opacity:1;
   transition:opacity .62s var(--ease),visibility .62s}
 html.is-ready .arrival{opacity:0;visibility:hidden}
-html:not(.is-ready) body{overflow:hidden}
+html.js:not(.is-ready) body{overflow:hidden}
 html.is-ready .masthead,html.is-ready .scene-vignette{animation:arriveFade .9s var(--ease) both}
 @keyframes arriveFade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.arrival{transition-duration:.2s}}
@@ -166,8 +166,8 @@ body.menu-open .nav__toggle span:last-child{transform:translateY(-3.5px) rotate(
 /* mobile menu */
 .menu{position:fixed;inset:0;z-index:650;background:rgba(8,8,12,.97);backdrop-filter:blur(24px);
   display:flex;flex-direction:column;justify-content:center;padding:100px 7vw 40px;
-  clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);pointer-events:none}
-body.menu-open .menu{clip-path:inset(0 0 0 0);pointer-events:auto}
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s;pointer-events:none}
+body.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible;transition-delay:0s;pointer-events:auto}
 .menu__grid{display:grid;gap:2px}
 .menu__link{font-size:clamp(28px,7vw,44px);font-weight:500;letter-spacing:-.035em;color:var(--paper);padding:6px 0;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s}
 body.menu-open .menu__link{opacity:1;transform:none}
@@ -219,7 +219,8 @@ body.menu-open .menu__link{opacity:1;transform:none}
 
 .hero__name{margin-top:16px;font-size:clamp(46px,7.4vw,114px);line-height:.86;letter-spacing:-.05em;font-weight:600;text-transform:uppercase;color:var(--paper)}
 .hero__name .line{display:block;overflow:hidden}
-.hero__name .word{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero__name .word{display:block;transition:transform 1.1s var(--ease)}
+.js .hero__name .word{transform:translateY(105%)}
 html.is-ready .hero__name .word{transform:none}
 .hero__name .line:nth-child(2) .word{transition-delay:.08s}
 .hero__name em{font-style:normal;color:var(--lav)}
